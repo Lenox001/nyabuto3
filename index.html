@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
   <title>Wycliffe Nyabuto Advocates | Unconventional Legal Force</title>
   <!-- Fonts: sharp grotesk + monospace accent -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -31,6 +30,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
+      overflow-x: hidden;
     }
 
     /* ---------- LAYOUT: SIDEBAR NAV (desktop) ---------- */
@@ -101,6 +101,96 @@
     .main-content {
       flex: 1;
       max-width: calc(100% - 260px);
+    }
+
+    /* Mobile header (hidden on desktop) */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      padding: 16px 20px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .mobile-logo {
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .mobile-logo span {
+      font-size: 0.65rem;
+      display: block;
+      opacity: 0.7;
+    }
+    .hamburger {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* Mobile overlay menu */
+    .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--ink);
+      z-index: 200;
+      padding: 80px 32px;
+      transition: left 0.3s ease;
+      box-shadow: 5px 0 20px rgba(0,0,0,0.3);
+    }
+    .mobile-overlay.active {
+      left: 0;
+    }
+    .mobile-overlay ul {
+      list-style: none;
+    }
+    .mobile-overlay li {
+      margin-bottom: 32px;
+    }
+    .mobile-overlay a {
+      color: #D4D8E2;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .mobile-overlay a i {
+      width: 28px;
+    }
+    .close-overlay {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    .overlay-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 199;
+      display: none;
+    }
+    .overlay-backdrop.active {
+      display: block;
     }
 
     /* Hero - diagonal overlap */
@@ -175,7 +265,7 @@
       margin-bottom: 8px;
     }
 
-    /* ---- Asymmetric grid (mosaic) ---- */
+    /* Mosaic */
     .mosaic-section {
       padding: 80px 32px;
     }
@@ -202,7 +292,7 @@
     .mosaic-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
     .big-number-mosaic { font-size: 3rem; font-weight: 800; margin-bottom: 8px; }
 
-    /* ---- Horizontal scroll expertise (unique) ---- */
+    /* Horizontal scroll */
     .scroll-area {
       margin: 60px 32px;
       overflow-x: auto;
@@ -232,7 +322,7 @@
       border-color: var(--flare);
     }
 
-    /* ---- Team display: overlapping circles + flip ---- */
+    /* Team */
     .team-freestyle {
       padding: 60px 32px;
       background: var(--surface);
@@ -269,7 +359,7 @@
       transform: scale(0.96);
     }
 
-    /* Contact - floating form */
+    /* Contact */
     .contact-float {
       background: var(--ink);
       margin: 40px 32px 80px;
@@ -313,7 +403,7 @@
       background: var(--flare);
     }
 
-    /* Footer radical */
+    /* Footer */
     .footer-weird {
       background: #1A1E26;
       color: #B0B8C5;
@@ -326,41 +416,34 @@
       gap: 40px;
     }
 
-    /* Responsive: transform to bottom nav on mobile */
+    /* scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.5s ease;
+    }
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
     @media (max-width: 900px) {
       .app-wrapper {
         flex-direction: column;
       }
       .side-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        top: auto;
-        height: auto;
-        width: 100%;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 24px;
-        z-index: 200;
-        background: var(--ink);
-        border-radius: 30px 30px 0 0;
+        display: none;
       }
-      .logo-vertical { display: none; }
-      .nav-links-vertical {
-        display: flex;
-        margin: 0;
-        gap: 24px;
-      }
-      .nav-links-vertical li { margin-bottom: 0; }
-      .side-footer { display: none; }
       .main-content {
         max-width: 100%;
-        margin-bottom: 70px;
+      }
+      .mobile-header {
+        display: flex;
       }
       .hero-diagonal {
         margin: 16px;
+        margin-top: 0;
       }
       .hero-stats-card {
         clip-path: none;
@@ -401,23 +484,15 @@
       .contact-blurb, .contact-form-block {
         padding: 32px 24px;
       }
-    }
-
-    /* scroll reveal */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.5s ease;
-    }
-    .reveal-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0);
+      .mosaic-card {
+        padding: 24px 20px;
+      }
     }
   </style>
 </head>
 <body>
 <div class="app-wrapper">
-  <!-- LEFT VERTICAL NAV (unique) -->
+  <!-- Desktop vertical nav -->
   <aside class="side-nav">
     <div class="logo-vertical">
       <h2>WNA</h2>
@@ -435,8 +510,29 @@
     </div>
   </aside>
 
+  <!-- Mobile header + hamburger -->
+  <div class="mobile-header">
+    <div class="mobile-logo">
+      WNA<br><span>Wycliffe Nyabuto Advocates</span>
+    </div>
+    <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+  </div>
+
+  <!-- Mobile overlay menu -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <button class="close-overlay" id="closeOverlayBtn"><i class="fas fa-times"></i></button>
+    <ul>
+      <li><a href="#home"><i class="fas fa-compass"></i> Home</a></li>
+      <li><a href="#about"><i class="fas fa-scale-balanced"></i> Ethos</a></li>
+      <li><a href="#expertise"><i class="fas fa-bolt"></i> Firepower</a></li>
+      <li><a href="#team"><i class="fas fa-users"></i> Counsel</a></li>
+      <li><a href="#contact"><i class="fas fa-envelope"></i> Engage</a></li>
+    </ul>
+  </div>
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
   <main class="main-content">
-    <!-- HERO DIAGONAL -->
+    <!-- HERO -->
     <section id="home" class="hero-diagonal">
       <div class="hero-inner">
         <div class="hero-text reveal-on-scroll">
@@ -456,7 +552,7 @@
       </div>
     </section>
 
-    <!-- MOSAIC ABOUT SECTION -->
+    <!-- MOSAIC ABOUT -->
     <section id="about" class="mosaic-section">
       <div class="mosaic-grid">
         <div class="mosaic-card reveal-on-scroll">
@@ -489,7 +585,7 @@
       </div>
     </section>
 
-    <!-- HORIZONTAL SCROLL EXPERTISE -->
+    <!-- HORIZONTAL EXPERTISE -->
     <div id="expertise" class="scroll-area reveal-on-scroll">
       <div class="scroll-track">
         <div class="expertise-chip"><i class="fas fa-gavel"></i> Criminal & Civil Litigation</div>
@@ -502,7 +598,7 @@
       </div>
     </div>
 
-    <!-- TEAM OVERLAP STYLE -->
+    <!-- TEAM -->
     <section id="team" class="team-freestyle">
       <h2 style="font-size: 1.8rem; margin-bottom: 48px; text-align: center;">The nucleus</h2>
       <div class="team-pile">
@@ -514,7 +610,7 @@
       </div>
     </section>
 
-    <!-- CONTACT FLOATING FORM -->
+    <!-- CONTACT -->
     <section id="contact" class="contact-float">
       <div class="contact-blurb reveal-on-scroll">
         <h2 style="font-size: 1.8rem; margin-bottom: 24px;">Make the first move</h2>
@@ -546,17 +642,62 @@
 </div>
 
 <script>
-  // mobile nav toggle is not needed because side nav is adaptive, but we close any interference
+  // Mobile menu elements
+  const hamburger = document.getElementById('hamburgerBtn');
+  const overlay = document.getElementById('mobileOverlay');
+  const backdrop = document.getElementById('overlayBackdrop');
+  const closeBtn = document.getElementById('closeOverlayBtn');
+
+  function openMenu() {
+    overlay.classList.add('active');
+    backdrop.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    overlay.classList.remove('active');
+    backdrop.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  if (hamburger) hamburger.addEventListener('click', openMenu);
+  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+  if (backdrop) backdrop.addEventListener('click', closeMenu);
+
+  // Close menu when a link is clicked
+  document.querySelectorAll('.mobile-overlay a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      closeMenu();
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Smooth scroll for desktop nav and hero button
+  document.querySelectorAll('.nav-links-vertical a, .hero-btn').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Contact button in hero
   const scrollBtn = document.getElementById('scrollContactBtn');
-  if(scrollBtn) {
+  if (scrollBtn) {
     scrollBtn.addEventListener('click', () => {
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
-  // form handling
+  // Form submission
   const radicalForm = document.getElementById('radicalForm');
-  if(radicalForm) {
+  if (radicalForm) {
     radicalForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('fullNameRadical')?.value || 'client';
@@ -565,32 +706,17 @@
     });
   }
 
-  // smooth scroll for nav links
-  document.querySelectorAll('.nav-links-vertical a, .hero-btn').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if(targetId && targetId.startsWith('#')) {
-        e.preventDefault();
-        const target = document.querySelector(targetId);
-        if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // scroll reveal observer
+  // Scroll reveal observer
   const reveals = document.querySelectorAll('.reveal-on-scroll');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if(entry.isIntersecting) {
+      if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
   reveals.forEach(el => observer.observe(el));
-
-  // adjust for mobile bottom nav no conflict
-  window.addEventListener('resize', () => {});
 </script>
 </body>
 </html>
