@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wycliffe Nyabuto Advocates | Unconventional Legal Force</title>
+  <!-- Fonts: sharp grotesk + monospace accent -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F7F5F2;
+      --surface: #FFFFFF;
+      --ink: #121826;
+      --ink-light: #2C3442;
+      --flare: #E85D2F;
+      --flare-glow: #F07A4F;
+      --border-soft: #E4DFD8;
+      --shadow-large: 0 25px 45px -12px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* ---------- LAYOUT: SIDEBAR NAV (desktop) ---------- */
+    .app-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* vertical nav - unique left rail */
+    .side-nav {
+      width: 260px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--ink);
+      color: white;
+      padding: 48px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .logo-vertical h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .logo-vertical p {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .nav-links-vertical {
+      list-style: none;
+      margin: 48px 0;
+    }
+    .nav-links-vertical li {
+      margin-bottom: 28px;
+    }
+    .nav-links-vertical a {
+      color: #D4D8E2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-links-vertical a:hover {
+      color: var(--flare);
+      transform: translateX(4px);
+    }
+    .nav-links-vertical i {
+      width: 24px;
+      font-size: 1rem;
+    }
+    .side-footer {
+      font-size: 0.7rem;
+      opacity: 0.5;
+      font-family: monospace;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      max-width: calc(100% - 260px);
+    }
+
+    /* Hero - diagonal overlap */
+    .hero-diagonal {
+      background: var(--surface);
+      margin: 32px 32px 0 32px;
+      border-radius: 48px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-large);
+    }
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 580px;
+    }
+    .hero-text {
+      flex: 1.2;
+      padding: 64px 56px;
+      background: linear-gradient(125deg, #FFFFFF 0%, #FDFAF7 100%);
+    }
+    .hero-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--flare);
+      background: #FEE9E1;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+    }
+    .hero-text h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .hero-text h1 span {
+      color: var(--flare);
+      border-left: 4px solid var(--flare);
+      padding-left: 16px;
+    }
+    .hero-text p {
+      color: var(--ink-light);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+    .hero-btn {
+      background: var(--ink);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .hero-btn:hover {
+      background: var(--flare);
+    }
+    .hero-stats-card {
+      flex: 0.9;
+      background: var(--ink);
+      color: white;
+      padding: 48px 40px;
+      clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .stat-highlight {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--flare);
+      margin-bottom: 8px;
+    }
+
+    /* ---- Asymmetric grid (mosaic) ---- */
+    .mosaic-section {
+      padding: 80px 32px;
+    }
+    .mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(180px, auto);
+      gap: 24px;
+    }
+    .mosaic-card {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 28px;
+      transition: all 0.25s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      border: 1px solid var(--border-soft);
+    }
+    .mosaic-card:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .mosaic-card:nth-child(2) { grid-column: span 1; background: var(--flare); color: white; }
+    .mosaic-card:nth-child(3) { grid-column: span 1; background: var(--ink); color: white; }
+    .mosaic-card:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+    .mosaic-card:nth-child(5) { grid-column: span 1; }
+    .mosaic-card:nth-child(6) { grid-column: span 1; }
+    .mosaic-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+    .big-number-mosaic { font-size: 3rem; font-weight: 800; margin-bottom: 8px; }
+
+    /* ---- Horizontal scroll expertise (unique) ---- */
+    .scroll-area {
+      margin: 60px 32px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+      padding-bottom: 20px;
+    }
+    .scroll-track {
+      display: inline-flex;
+      gap: 28px;
+    }
+    .expertise-chip {
+      background: white;
+      border-radius: 120px;
+      padding: 20px 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid var(--border-soft);
+      transition: 0.2s;
+    }
+    .expertise-chip i { font-size: 1.5rem; color: var(--flare); }
+    .expertise-chip:hover {
+      transform: translateY(-4px);
+      border-color: var(--flare);
+    }
+
+    /* ---- Team display: overlapping circles + flip ---- */
+    .team-freestyle {
+      padding: 60px 32px;
+      background: var(--surface);
+      margin: 40px 32px;
+      border-radius: 64px;
+    }
+    .team-pile {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+    .team-cluster {
+      position: relative;
+      width: 160px;
+      text-align: center;
+    }
+    .team-ring {
+      background: #E8E2DA;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      transition: 0.2s;
+      color: var(--flare);
+    }
+    .team-cluster:hover .team-ring {
+      background: var(--flare);
+      color: white;
+      transform: scale(0.96);
+    }
+
+    /* Contact - floating form */
+    .contact-float {
+      background: var(--ink);
+      margin: 40px 32px 80px;
+      border-radius: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+    .contact-blurb {
+      flex: 1;
+      padding: 56px 48px;
+      color: white;
+    }
+    .contact-form-block {
+      flex: 1.2;
+      background: white;
+      padding: 56px 48px;
+    }
+    .input-line input, .input-line textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid var(--border-soft);
+      padding: 14px 0;
+      background: transparent;
+      font-family: inherit;
+      outline: none;
+    }
+    .input-line {
+      margin-bottom: 28px;
+    }
+    .btn-dark-submit {
+      background: var(--ink);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-dark-submit:hover {
+      background: var(--flare);
+    }
+
+    /* Footer radical */
+    .footer-weird {
+      background: #1A1E26;
+      color: #B0B8C5;
+      padding: 48px 32px 32px;
+    }
+    .footer-columns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    /* Responsive: transform to bottom nav on mobile */
+    @media (max-width: 900px) {
+      .app-wrapper {
+        flex-direction: column;
+      }
+      .side-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        height: auto;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 24px;
+        z-index: 200;
+        background: var(--ink);
+        border-radius: 30px 30px 0 0;
+      }
+      .logo-vertical { display: none; }
+      .nav-links-vertical {
+        display: flex;
+        margin: 0;
+        gap: 24px;
+      }
+      .nav-links-vertical li { margin-bottom: 0; }
+      .side-footer { display: none; }
+      .main-content {
+        max-width: 100%;
+        margin-bottom: 70px;
+      }
+      .hero-diagonal {
+        margin: 16px;
+      }
+      .hero-stats-card {
+        clip-path: none;
+      }
+      .mosaic-grid {
+        grid-template-columns: 1fr !important;
+        display: flex;
+        flex-direction: column;
+      }
+      .mosaic-card {
+        grid-column: span 1 !important;
+      }
+      .scroll-area {
+        margin: 32px 16px;
+      }
+      .team-freestyle, .contact-float {
+        margin: 24px 16px;
+      }
+      .hero-inner {
+        flex-direction: column;
+      }
+      .hero-text {
+        padding: 40px 32px;
+      }
+      .hero-stats-card {
+        padding: 32px;
+      }
+    }
+    @media (max-width: 600px) {
+      .team-cluster {
+        width: 140px;
+      }
+      .team-ring {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+      }
+      .contact-blurb, .contact-form-block {
+        padding: 32px 24px;
+      }
+    }
+
+    /* scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.5s ease;
+    }
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <!-- LEFT VERTICAL NAV (unique) -->
+  <aside class="side-nav">
+    <div class="logo-vertical">
+      <h2>WNA</h2>
+      <p>Wycliffe Nyabuto Advocates</p>
+    </div>
+    <ul class="nav-links-vertical">
+      <li><a href="#home"><i class="fas fa-compass"></i> Home</a></li>
+      <li><a href="#about"><i class="fas fa-scale-balanced"></i> Ethos</a></li>
+      <li><a href="#expertise"><i class="fas fa-bolt"></i> Firepower</a></li>
+      <li><a href="#team"><i class="fas fa-users"></i> Counsel</a></li>
+      <li><a href="#contact"><i class="fas fa-envelope"></i> Engage</a></li>
+    </ul>
+    <div class="side-footer">
+      <i class="fas fa-gavel"></i> KMA Centre, Nairobi
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <!-- HERO DIAGONAL -->
+    <section id="home" class="hero-diagonal">
+      <div class="hero-inner">
+        <div class="hero-text reveal-on-scroll">
+          <div class="hero-badge">⚡ UNBOUNDED LEGAL INTELLIGENCE</div>
+          <h1>Where the law<br><span>accelerates</span></h1>
+          <p>Wycliffe Nyabuto Advocates — not your traditional firm. We combine strategic force with radical transparency. Based in Nairobi, serving the continent.</p>
+          <button class="hero-btn" id="scrollContactBtn">Claim your edge →</button>
+        </div>
+        <div class="hero-stats-card reveal-on-scroll">
+          <div class="stat-highlight">98%</div>
+          <p>success in contested matters</p>
+          <div class="stat-highlight" style="margin-top: 28px;">500+</div>
+          <p>legal victories</p>
+          <div class="stat-highlight" style="margin-top: 28px;">24h</div>
+          <p>initial response guarantee</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOSAIC ABOUT SECTION -->
+    <section id="about" class="mosaic-section">
+      <div class="mosaic-grid">
+        <div class="mosaic-card reveal-on-scroll">
+          <h3>✧ Unfiltered advocacy</h3>
+          <p>We reject boilerplate. Every case gets a bespoke blueprint, direct partner access, and aggressive execution.</p>
+        </div>
+        <div class="mosaic-card reveal-on-scroll">
+          <div class="big-number-mosaic">12+</div>
+          <p>specialized practice areas</p>
+        </div>
+        <div class="mosaic-card reveal-on-scroll">
+          <div class="big-number-mosaic">100%</div>
+          <p>confidential & client-first</p>
+        </div>
+        <div class="mosaic-card reveal-on-scroll">
+          <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.7;"></i>
+          <p style="margin-top: 12px;">"Justice delayed is justice denied — we move at market speed."</p>
+          <strong>— Wycliffe Nyabuto, Lead Counsel</strong>
+        </div>
+        <div class="mosaic-card reveal-on-scroll">
+          <i class="fas fa-building" style="font-size: 2rem;"></i>
+          <h3 style="margin-top: 12px;">KMA Centre</h3>
+          <p>Upper Hill, Nairobi</p>
+        </div>
+        <div class="mosaic-card reveal-on-scroll">
+          <i class="fas fa-globe"></i>
+          <h3 style="margin-top: 12px;">Pan-African reach</h3>
+          <p>Cross-border litigation & advisory</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL EXPERTISE -->
+    <div id="expertise" class="scroll-area reveal-on-scroll">
+      <div class="scroll-track">
+        <div class="expertise-chip"><i class="fas fa-gavel"></i> Criminal & Civil Litigation</div>
+        <div class="expertise-chip"><i class="fas fa-chart-line"></i> Corporate M&A</div>
+        <div class="expertise-chip"><i class="fas fa-handshake"></i> Alternative Dispute Resolution</div>
+        <div class="expertise-chip"><i class="fas fa-heartbeat"></i> Medical & Pharma Law</div>
+        <div class="expertise-chip"><i class="fas fa-laptop-code"></i> Tech, IP & Data Privacy</div>
+        <div class="expertise-chip"><i class="fas fa-home"></i> Real Estate & Conveyancing</div>
+        <div class="expertise-chip"><i class="fas fa-globe"></i> Immigration & Cross-border</div>
+      </div>
+    </div>
+
+    <!-- TEAM OVERLAP STYLE -->
+    <section id="team" class="team-freestyle">
+      <h2 style="font-size: 1.8rem; margin-bottom: 48px; text-align: center;">The nucleus</h2>
+      <div class="team-pile">
+        <div class="team-cluster reveal-on-scroll"><div class="team-ring"><i class="fas fa-user-tie"></i></div><h4>Wycliffe Nyabuto</h4><p>Lead Counsel</p></div>
+        <div class="team-cluster reveal-on-scroll"><div class="team-ring"><i class="fas fa-user-graduate"></i></div><h4>Joy Lubanga</h4><p>Managing Partner</p></div>
+        <div class="team-cluster reveal-on-scroll"><div class="team-ring"><i class="fas fa-user-astronaut"></i></div><h4>Mike Kigen</h4><p>Senior Litigator</p></div>
+        <div class="team-cluster reveal-on-scroll"><div class="team-ring"><i class="fas fa-user-friends"></i></div><h4>Moses Oriere</h4><p>Corporate Counsel</p></div>
+        <div class="team-cluster reveal-on-scroll"><div class="team-ring"><i class="fas fa-user-check"></i></div><h4>Naomi Msongo</h4><p>Legal Strategist</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT FLOATING FORM -->
+    <section id="contact" class="contact-float">
+      <div class="contact-blurb reveal-on-scroll">
+        <h2 style="font-size: 1.8rem; margin-bottom: 24px;">Make the first move</h2>
+        <p style="margin-bottom: 32px; opacity: 0.8;">No retainers needed for initial case review. We respond within hours, not days.</p>
+        <div><i class="fas fa-phone-alt"></i> +254 777 666 560</div>
+        <div style="margin: 16px 0;"><i class="fas fa-envelope"></i> hello@wnadvocates.co.ke</div>
+        <div><i class="fas fa-map-marker-alt"></i> KMA Centre, 7th Floor, Upper Hill, Nairobi</div>
+      </div>
+      <div class="contact-form-block reveal-on-scroll">
+        <h3 style="margin-bottom: 32px;">Request a confidential strategy session</h3>
+        <form id="radicalForm">
+          <div class="input-line"><input type="text" placeholder="Full name" required id="fullNameRadical"></div>
+          <div class="input-line"><input type="email" placeholder="Email address" required id="emailRadical"></div>
+          <div class="input-line"><input type="tel" placeholder="Phone (optional)"></div>
+          <div class="input-line"><textarea rows="3" placeholder="Brief case description" required id="msgRadical"></textarea></div>
+          <button type="submit" class="btn-dark-submit"><i class="fas fa-arrow-right"></i> Send enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer-weird">
+      <div class="footer-columns">
+        <div><strong style="color: white;">Wycliffe Nyabuto Advocates</strong><br>Strategic legal architects</div>
+        <div><a href="#" style="color: #B0B8C5; text-decoration: none;">Privacy</a> • <a href="#" style="color: #B0B8C5; text-decoration: none;">Disclaimer</a><br>© 2025 — All rights reserved</div>
+        <div><i class="fab fa-linkedin"></i> <i class="fab fa-twitter"></i> <i class="fab fa-instagram"></i></div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+  // mobile nav toggle is not needed because side nav is adaptive, but we close any interference
+  const scrollBtn = document.getElementById('scrollContactBtn');
+  if(scrollBtn) {
+    scrollBtn.addEventListener('click', () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // form handling
+  const radicalForm = document.getElementById('radicalForm');
+  if(radicalForm) {
+    radicalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullNameRadical')?.value || 'client';
+      alert(`Thank you ${name}, your message is with our team. A partner will contact you within 12 hours.`);
+      radicalForm.reset();
+    });
+  }
+
+  // smooth scroll for nav links
+  document.querySelectorAll('.nav-links-vertical a, .hero-btn').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // scroll reveal observer
+  const reveals = document.querySelectorAll('.reveal-on-scroll');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  reveals.forEach(el => observer.observe(el));
+
+  // adjust for mobile bottom nav no conflict
+  window.addEventListener('resize', () => {});
+</script>
+</body>
+</html>
